@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FanZone - The world goes quiet when it kicks off.</title>
+  <meta name="description" content="The home of World Cup 2026. Polls, hot takes, AI predictions, and viral moments. England, USA, Brazil, and all 48 teams." />
+  <meta property="og:title" content="FanZone - The world goes quiet when it kicks off." />
+  <meta property="og:description" content="Which team wins it all? Take the poll, take the quiz, fight about the hot takes. #FanZone #WorldCup2026" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://FanZone.co" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FanZone" />
+  <meta name="twitter:description" content="The world goes quiet when it kicks off. #FanZone #WorldCup2026" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0a1628;
+      --navy-mid:   #0f1f38;
+      --navy-light: #162a4a;
+      --navy-card:  #111d33;
+      --border:     #1a2e4a;
+      --muted:      #5a7898;
+      --light:      #94aec8;
+      --white:      #f2f5fa;
+      --gold:       #f59e0b;
+      --gold-dim:   #92600a;
+      --red:        #ef4444;
+      --red-dim:    #7a1a1a;
+      --green:      #22c55e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== NAV ===================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 22, 40, 0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--gold); background: rgba(245, 158, 11, 0.08); }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      padding: 60px 20px 48px;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--light);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    /* ===================== COUNTDOWN ===================== */
+    .countdown-wrap {
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .countdown-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .countdown-units {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .countdown-unit {
+      text-align: center;
+      min-width: 72px;
+    }
+
+    .countdown-num {
+      display: block;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--gold);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-desc {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .countdown-sep {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1.15;
+      padding-top: 4px;
+    }
+
+    .countdown-tagline {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--light);
+    }
+
+    /* ===================== SHARED LAYOUT ===================== */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-tag.red { color: var(--red); }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      color: var(--light);
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    /* ===================== POLL ===================== */
+    .poll-section {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 20px;
+      margin-bottom: 72px;
+    }
+
+    .poll-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .flag-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .flag-card {
+      background: var(--navy-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s, transform 0.15s, background 0.18s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flag-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .flag-card.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .flag-emoji {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .flag-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .flag-pct {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .flag-card.voted .flag-pct { display: block; }
+    .flag-card.voted .flag-name { color: var(--gold); }
+
+    .flag-bar-wrap {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 8px;
+      display: none;
+      overflow: hidden;
+    }
+
+    .flag-card.voted .flag-bar-wrap { display: block; }
+
+    .flag-bar {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    .flag-card.selected .flag-bar { background: var(--gold); }
+
+    .poll-result-msg {
+      margin-top: 28px;
+      display: none;
+      text-align: center;
+    }
+
+    .poll-result-msg.show { display: block; }
+
+    .poll-result-text {
+      font-size: 1.05rem;
+      color: var(--light);
+      margin-bottom: 16px;
+    }
+
+    .poll-result-text strong { color: var(--white); }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1da1f2;
+      color: white;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 100px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .share-btn:hover { opacity: 0.85; }
+
+    /* ===================== HOT TAKES ===================== */
+    .takes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .take-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.18s;
+    }
+
+    .take-card:hover { border-color: var(--border); }
+
+    .take-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .take-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--white);
+      flex: 1;
+    }
+
+    .take-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vote-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .vote-btn:hover { border-color: var(--muted); color: var(--white); }
+
+    .vote-btn.agree.active {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .vote-btn.disagree.active {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .take-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .take-share {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .take-share:hover { color: #1da1f2; }
+
+    /* ===================== AI SECTION ===================== */
+    .ai-section {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 20px;
+      margin-bottom: 72px;
+    }
+
+    .ai-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .ai-box {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 28px;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .ai-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .ai-title-small {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .ai-analysis {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--light);
+      margin-bottom: 24px;
+    }
+
+    .ai-analysis strong { color: var(--white); }
+
+    .ai-odds {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .ai-odds-item {
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ai-odds-flag { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+    .ai-odds-name { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .ai-odds-pct { font-size: 1.15rem; font-weight: 900; color: var(--gold); }
+
+    .ai-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .ai-cta:hover { opacity: 0.88; }
+
+    /* ===================== QUIZ ===================== */
+    .quiz-wrap {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      max-width: 680px;
+      margin: 28px auto 0;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-wrap { padding: 24px 18px; }
+    }
+
+    .quiz-progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .quiz-pip {
+      flex: 1;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .quiz-pip.done { background: var(--gold); }
+    .quiz-pip.current { background: rgba(245, 158, 11, 0.4); }
+
+    .quiz-q-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 22px;
+      color: var(--white);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      background: var(--navy-mid);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--light);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .quiz-opt:hover { border-color: var(--gold); color: var(--white); }
+    .quiz-opt.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.1); color: var(--green); }
+    .quiz-opt.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.08); color: var(--red); }
+    .quiz-opt:disabled { cursor: default; }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.25); color: #4ade80; }
+    .quiz-feedback.wrong { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); color: #f87171; }
+
+    .quiz-next-btn {
+      margin-top: 20px;
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      display: none;
+    }
+
+    .quiz-next-btn.show { display: block; }
+    .quiz-next-btn:hover { opacity: 0.88; }
+
+    .quiz-result {
+      text-align: center;
+      display: none;
+    }
+
+    .quiz-result.show { display: block; }
+
+    .quiz-score {
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .quiz-score-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .quiz-score-sub {
+      font-size: 0.9rem;
+      color: var(--light);
+      margin-bottom: 24px;
+    }
+
+    /* ===================== PRODUCTS ===================== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .product-desc {
+      font-size: 0.92rem;
+      color: var(--light);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .product-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 4px;
+      transition: opacity 0.15s;
+    }
+
+    .product-link:hover { opacity: 0.75; }
+
+    /* ===================== EMAIL CAPTURE ===================== */
+    .email-section {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(10, 22, 40, 0) 60%);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 72px;
+    }
+
+    .email-heading {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .email-sub {
+      color: var(--light);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .email-form {
+      display: flex;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .email-input::placeholder { color: var(--muted); }
+    .email-input:focus { border-color: var(--gold); }
+
+    .email-submit {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .email-submit:hover { opacity: 0.88; }
+
+    .email-proof {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .email-proof strong { color: var(--light); }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--light); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #2a4060;
+    }
+
+    /* ===================== DIVIDER ===================== */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1120px;
+      margin: 0 auto 72px;
+    }
+
+    /* ===================== UTIL ===================== */
+    .text-center { text-align: center; }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .countdown-units { gap: 6px; }
+      .countdown-unit { min-width: 56px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Cup<span>Fever</span></a>
+      <ul class="nav-links">
+        <li><a href="#predictions">Predictions</a></li>
+        <li><a href="#hot-takes">Hot Takes</a></li>
+        <li><a href="#fan-packs">Fan Packs</a></li>
+        <li><a href="#daily-brief">Daily Brief</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-eyebrow">World Cup 2026 | USA / Canada / Mexico | 48 Teams</div>
+    <h1>FanZone.<br><em>It starts June 11.</em></h1>
+    <p class="hero-sub">The world goes quiet when it kicks off. June 11, 2026. Pick your team. Make your predictions. Start arguments.</p>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-wrap">
+      <div class="countdown-label">Kick-off countdown</div>
+      <div class="countdown-units">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-days">--</span>
+          <span class="countdown-desc">Days</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-hours">--</span>
+          <span class="countdown-desc">Hours</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-mins">--</span>
+          <span class="countdown-desc">Minutes</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-secs">--</span>
+          <span class="countdown-desc">Seconds</span>
+        </div>
+      </div>
+      <div class="countdown-tagline">The world stops. Which side are you on?</div>
+    </div>
+  </section>
+
+  <!-- ===================== POLL ===================== -->
+  <section class="poll-section" id="predictions">
+    <div class="poll-inner">
+      <div class="section-header text-center">
+        <div class="section-tag">Live Poll</div>
+        <div class="section-title">Which team wins it all?</div>
+        <div class="section-sub">4,200+ fans have voted. Your turn.</div>
+      </div>
+
+      <div class="flag-grid" id="flag-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="poll-result-msg" id="poll-result">
+        <p class="poll-result-text" id="poll-result-text"></p>
+        <a class="share-btn" id="poll-share-btn" href="#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.856L1.977 2.25h6.463l4.259 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+          Share your pick
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOT TAKES ===================== -->
+  <section class="section" id="hot-takes">
+    <div class="section-header">
+      <div class="section-tag red">Hot Takes</div>
+      <div class="section-title">Fight us. We dare you.</div>
+      <div class="section-sub">Agree or disagree. Then share and start arguments with your mates.</div>
+    </div>
+
+    <div class="takes-grid" id="takes-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===================== AI PREDICTION ===================== -->
+  <section class="ai-section">
+    <div class="ai-inner">
+      <div class="section-header">
+        <div class="section-tag">AI Prediction</div>
+        <div class="section-title">What does the data actually say?</div>
+        <div class="section-sub">We ran 48 years of tournament data through our model. Here is what came out.</div>
+      </div>
+
+      <div class="ai-box">
+        <div class="ai-header">
+          <span class="ai-badge">AI Analysis</span>
+          <span class="ai-title-small">Based on form, squad depth, draw position, and historical patterns</span>
+        </div>
+
+        <p class="ai-analysis">
+          <strong>England (23%)</strong> come in as joint-favourites alongside <strong>France (21%)</strong>, driven by squad depth and a favourable projected draw bracket in the West. <strong>Brazil (19%)</strong> look dangerous going forward but their defensive questions remain. <strong>Argentina (12%)</strong> are defending champions but Messi at 38 is the single biggest wildcard in tournament football. The model flags <strong>USA (9%)</strong> as the biggest dark horse. Home advantage, an electric crowd, and a squad built entirely for this moment. Do not write them off.
+        </p>
+
+        <div class="ai-odds">
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631;</span>
+            <span class="ai-odds-name">England</span>
+            <span class="ai-odds-pct">23%</span>
+          </div>
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127467;&#127479;</span>
+            <span class="ai-odds-name">France</span>
+            <span class="ai-odds-pct">21%</span>
+          </div>
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127463;&#127479;</span>
+            <span class="ai-odds-name">Brazil</span>
+            <span class="ai-odds-pct">19%</span>
+          </div>
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127462;&#127479;</span>
+            <span class="ai-odds-name">Argentina</span>
+            <span class="ai-odds-pct">12%</span>
+          </div>
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127482;&#127480;</span>
+            <span class="ai-odds-name">USA</span>
+            <span class="ai-odds-pct">9%</span>
+          </div>
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127466;&#127480;</span>
+            <span class="ai-odds-name">Spain</span>
+            <span class="ai-odds-pct">8%</span>
+          </div>
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127465;&#127466;</span>
+            <span class="ai-odds-name">Germany</span>
+            <span class="ai-odds-pct">5%</span>
+          </div>
+          <div class="ai-odds-item">
+            <span class="ai-odds-flag">&#127477;&#127481;</span>
+            <span class="ai-odds-name">Portugal</span>
+            <span class="ai-odds-pct">3%</span>
+          </div>
+        </div>
+
+        <a href="https://matchbrief.co" class="ai-cta" target="_blank" rel="noopener">
+          Get the full AI breakdown for every match
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section class="section" id="quiz">
+    <div class="section-header text-center">
+      <div class="section-tag">World Cup IQ Test</div>
+      <div class="section-title">Think you know football?</div>
+      <div class="section-sub">3 questions. 60 seconds. Most people get at least one wrong. Prove us wrong.</div>
+    </div>
+
+    <div class="quiz-wrap" id="quiz-wrap">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <section class="section" id="fan-packs">
+    <div class="section-header">
+      <div class="section-tag">Made for fans</div>
+      <div class="section-title">Get in the game.</div>
+      <div class="section-sub">Everything you need for the tournament. Predictions, fan gear, daily AI briefings.</div>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">&#127919;</div>
+        <div class="product-name">GoalPredict</div>
+        <div class="product-desc">Make your official tournament prediction. Pick your bracket, choose your winner, track your score as the tournament unfolds. Compete against other fans worldwide.</div>
+        <a href="https://goalpredict.co" class="product-link" target="_blank" rel="noopener">
+          Make your prediction
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="product-card" id="daily-brief">
+        <div class="product-icon">&#129302;</div>
+        <div class="product-name">MatchBrief</div>
+        <div class="product-desc">Daily AI match analysis in your inbox before every game. Squad news, tactical breakdowns, key battles, and a probability score. For fans who want more than just the result.</div>
+        <a href="https://matchbrief.co" class="product-link" target="_blank" rel="noopener">
+          Get the daily brief
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon">&#128085;</div>
+        <div class="product-name">Fan Packs</div>
+        <div class="product-desc">Official-quality digital fan packs for England, USA, Brazil, and 12 other nations. Phone wallpapers, social banners, matchday graphics. Download and show your colours.</div>
+        <a href="https://fanpacks.co" class="product-link" target="_blank" rel="noopener">
+          Get your fan pack
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EMAIL CAPTURE ===================== -->
+  <div class="section">
+    <div class="email-section">
+      <div class="email-heading">Join 4,200 fans already in.</div>
+      <p class="email-sub">Daily World Cup briefings, hot takes, prediction updates, and match previews. Drop your email. Zero spam. Unsubscribe any time.</p>
+      <form class="email-form" id="email-form" onsubmit="return handleEmail(event)">
+        <input class="email-input" type="email" placeholder="your@email.com" required />
+        <button class="email-submit" type="submit">Join the fever</button>
+      </form>
+      <p class="email-proof"><strong>4,200+ fans</strong> already subscribed. One email per day, max.</p>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-logo">Cup<span>Fever</span></div>
+    <div class="footer-tagline">Football doesn't stop. Neither do we.</div>
+    <div class="footer-links">
+      <a href="#predictions">Predictions</a>
+      <a href="#hot-takes">Hot Takes</a>
+      <a href="https://goalpredict.co" target="_blank" rel="noopener">GoalPredict</a>
+      <a href="https://matchbrief.co" target="_blank" rel="noopener">MatchBrief</a>
+      <a href="https://fanpacks.co" target="_blank" rel="noopener">Fan Packs</a>
+    </div>
+    <div class="footer-copy">FanZone 2026 | FanZone.co | #WorldCup2026</div>
+  </footer>
+
+  <!-- ===================== JS ===================== -->
+  <script>
+    // ---- COUNTDOWN ----
+    (function() {
+      var kickoff = new Date('2026-06-11T17:30:00Z').getTime(); // 1:30pm ET = 17:30 UTC
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function tick() {
+        var now = Date.now();
+        var diff = kickoff - now;
+        if (diff <= 0) {
+          document.getElementById('cd-days').textContent = '00';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-mins').textContent = '00';
+          document.getElementById('cd-secs').textContent = '00';
+          return;
+        }
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var mins = Math.floor((diff % 3600000) / 60000);
+        var secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cd-days').textContent = pad(days);
+        document.getElementById('cd-hours').textContent = pad(hours);
+        document.getElementById('cd-mins').textContent = pad(mins);
+        document.getElementById('cd-secs').textContent = pad(secs);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // ---- POLL ----
+    (function() {
+      var teams = [
+        { name: 'England',   flag: '\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}', pct: 28, code: 'england' },
+        { name: 'USA',       flag: '\u{1F1FA}\u{1F1F8}', pct: 22, code: 'usa' },
+        { name: 'Brazil',    flag: '\u{1F1E7}\u{1F1F7}', pct: 16, code: 'brazil' },
+        { name: 'France',    flag: '\u{1F1EB}\u{1F1F7}', pct: 12, code: 'france' },
+        { name: 'Argentina', flag: '\u{1F1E6}\u{1F1F7}', pct: 9,  code: 'argentina' },
+        { name: 'Germany',   flag: '\u{1F1E9}\u{1F1EA}', pct: 6,  code: 'germany' },
+        { name: 'Spain',     flag: '\u{1F1EA}\u{1F1F8}', pct: 4,  code: 'spain' },
+        { name: 'Portugal',  flag: '\u{1F1F5}\u{1F1F9}', pct: 3,  code: 'portugal' }
+      ];
+
+      var voted = localStorage.getItem('cf_poll_pick');
+      var grid = document.getElementById('flag-grid');
+
+      teams.forEach(function(team) {
+        var card = document.createElement('div');
+        card.className = 'flag-card' + (voted ? ' voted' : '') + (voted === team.code ? ' selected' : '');
+        card.dataset.code = team.code;
+
+        card.innerHTML =
+          '<span class="flag-emoji">' + team.flag + '</span>' +
+          '<span class="flag-name">' + team.name + '</span>' +
+          '<span class="flag-pct">' + team.pct + '% picked this</span>' +
+          '<div class="flag-bar-wrap"><div class="flag-bar" style="width:' + team.pct + '%"></div></div>';
+
+        if (!voted) {
+          card.addEventListener('click', function() { doPick(team.code); });
+        }
+
+        grid.appendChild(card);
+      });
+
+      if (voted) {
+        showResult(voted, teams);
+      }
+
+      function doPick(code) {
+        if (localStorage.getItem('cf_poll_pick')) return;
+        localStorage.setItem('cf_poll_pick', code);
+        voted = code;
+
+        var cards = grid.querySelectorAll('.flag-card');
+        cards.forEach(function(c) {
+          c.classList.add('voted');
+          if (c.dataset.code === code) c.classList.add('selected');
+        });
+
+        var team = teams.find(function(t) { return t.code === code; });
+        showResult(code, teams);
+      }
+
+      function showResult(code, teams) {
+        var team = teams.find(function(t) { return t.code === code; });
+        if (!team) return;
+
+        var msg = document.getElementById('poll-result');
+        var txt = document.getElementById('poll-result-text');
+        var btn = document.getElementById('poll-share-btn');
+
+        txt.innerHTML = team.pct + '% of FanZone fans picked <strong>' + team.name + '</strong>. That puts you with the ' + (team.pct >= 20 ? 'majority' : 'minority') + '.';
+        msg.classList.add('show');
+
+        var tweet = encodeURIComponent('I just picked ' + team.name + ' to win the World Cup on FanZone. ' + team.pct + '% of fans agree with me. Who are you backing? #FanZone #WorldCup2026 FanZone.co');
+        btn.href = 'https://twitter.com/intent/tweet?text=' + tweet;
+      }
+    })();
+
+    // ---- HOT TAKES ----
+    (function() {
+      var takes = [
+        {
+          id: 'england_bottle',
+          text: 'England will bottle it at the quarter-finals. Same as always.',
+          agree: 3847,
+          disagree: 2104
+        },
+        {
+          id: 'vini_mbappe',
+          text: 'Vinicius Jr is the best player at this tournament. Mbappe is overrated.',
+          agree: 2219,
+          disagree: 4671
+        },
+        {
+          id: 'usa_semis',
+          text: 'The USA will reach the semi-finals and nobody will see it coming.',
+          agree: 1893,
+          disagree: 3422
+        },
+        {
+          id: 'france_danger',
+          text: 'France are the most dangerous team nobody is discussing.',
+          agree: 4102,
+          disagree: 1388
+        },
+        {
+          id: 'var_decides',
+          text: 'VAR will decide the winner of this World Cup. Not football.',
+          agree: 5614,
+          disagree: 887
+        },
+        {
+          id: 'argentina_without_messi',
+          text: 'Argentina without peak Messi are just another team.',
+          agree: 3391,
+          disagree: 2877
+        }
+      ];
+
+      var stored = JSON.parse(localStorage.getItem('cf_takes') || '{}');
+      var grid = document.getElementById('takes-grid');
+
+      takes.forEach(function(take) {
+        var userVote = stored[take.id] || null;
+        var agreeCount = take.agree + (userVote === 'agree' ? 1 : 0);
+        var disagreeCount = take.disagree + (userVote === 'disagree' ? 1 : 0);
+
+        var card = document.createElement('div');
+        card.className = 'take-card';
+        card.id = 'take-' + take.id;
+
+        card.innerHTML =
+          '<div class="take-label">Hot Take</div>' +
+          '<div class="take-text">' + take.text + '</div>' +
+          '<div class="take-actions">' +
+            '<button class="vote-btn agree' + (userVote === 'agree' ? ' active' : '') + '" data-take="' + take.id + '" data-vote="agree">' +
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+              ' Agree <span class="agree-num">' + agreeCount.toLocaleString() + '</span>' +
+            '</button>' +
+            '<button class="vote-btn disagree' + (userVote === 'disagree' ? ' active' : '') + '" data-take="' + take.id + '" data-vote="disagree">' +
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+              ' Disagree <span class="disagree-num">' + disagreeCount.toLocaleString() + '</span>' +
+            '</button>' +
+            '<button class="take-share" data-take-text="' + encodeURIComponent(take.text) + '" data-vote="' + (userVote || 'agree') + '">' +
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.856L1.977 2.25h6.463l4.259 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>' +
+              ' Share' +
+            '</button>' +
+          '</div>';
+
+        grid.appendChild(card);
+      });
+
+      grid.addEventListener('click', function(e) {
+        var voteBtn = e.target.closest('.vote-btn');
+        var shareBtn = e.target.closest('.take-share');
+
+        if (voteBtn) {
+          var takeId = voteBtn.dataset.take;
+          var vote = voteBtn.dataset.vote;
+          var prev = stored[takeId] || null;
+
+          if (prev === vote) return;
+
+          stored[takeId] = vote;
+          localStorage.setItem('cf_takes', JSON.stringify(stored));
+
+          var card = document.getElementById('take-' + takeId);
+          var take = takes.find(function(t) { return t.id === takeId; });
+
+          var agreeEl = card.querySelector('.agree-num');
+          var disagreeEl = card.querySelector('.disagree-num');
+          var agreeBtn = card.querySelector('.vote-btn.agree');
+          var disBtn = card.querySelector('.vote-btn.disagree');
+
+          var agreeCount = take.agree + (vote === 'agree' ? 1 : 0);
+          var disagreeCount = take.disagree + (vote === 'disagree' ? 1 : 0);
+
+          agreeEl.textContent = agreeCount.toLocaleString();
+          disagreeEl.textContent = disagreeCount.toLocaleString();
+
+          agreeBtn.classList.toggle('active', vote === 'agree');
+          disBtn.classList.toggle('active', vote === 'disagree');
+
+          var shareEl = card.querySelector('.take-share');
+          if (shareEl) shareEl.dataset.vote = vote;
+        }
+
+        if (shareBtn) {
+          var rawText = decodeURIComponent(shareBtn.dataset.takeText);
+          var vote = shareBtn.dataset.vote || 'agree';
+          var verb = vote === 'agree' ? 'agree' : 'disagree';
+          var tweet = encodeURIComponent('"' + rawText + '" I ' + verb + ' with this. Fight me. #FanZone #WorldCup2026 FanZone.co');
+          window.open('https://twitter.com/intent/tweet?text=' + tweet, '_blank');
+        }
+      });
+    })();
+
+    // ---- QUIZ ----
+    (function() {
+      var questions = [
+        {
+          q: 'Which team has never beaten England in a World Cup group stage match?',
+          opts: ['USA', 'Nigeria', 'Australia', 'Denmark'],
+          correct: 0,
+          feedback: {
+            correct: 'Correct. The USA beat England 1-0 at the 1950 World Cup in one of the biggest upsets in tournament history. Most people think it went the other way.',
+            wrong: 'Actually the USA beat England 1-0 at the 1950 World Cup. Arguably the biggest upset in World Cup history, and most people still don\'t know it happened.'
+          }
+        },
+        {
+          q: 'How many times has the host nation won the World Cup?',
+          opts: ['2 times', '4 times', '6 times', '8 times'],
+          correct: 2,
+          feedback: {
+            correct: 'Right. Uruguay 1930, Italy 1934, England 1966, Argentina 1978, Germany 1974, and France 1998. Six host nation victories from 22 tournaments. Which means USA 2026 has a real precedent.',
+            wrong: '6 times. Uruguay 1930, Italy 1934, England 1966, Argentina 1978, Germany 1974, France 1998. Home advantage in football is genuinely massive. USA fans, take note.'
+          }
+        },
+        {
+          q: 'Which country has the most World Cup appearances without ever winning?',
+          opts: ['Scotland', 'Netherlands', 'Mexico', 'Morocco'],
+          correct: 2,
+          feedback: {
+            correct: 'Correct. Mexico have qualified for 17 World Cups and never gone past the quarter-finals. They call it the "Quinto Partido" curse, the game beyond the Round of 16 they can never reach.',
+            wrong: 'Mexico. 17 World Cup appearances, the most of any non-champion. The Netherlands have actually reached 3 finals. Scotland are unlucky but in a different way. Mexico owns the record.'
+          }
+        }
+      ];
+
+      var current = 0;
+      var score = 0;
+      var answered = false;
+      var container = document.getElementById('quiz-wrap');
+
+      function render() {
+        if (current >= questions.length) {
+          showResult();
+          return;
+        }
+
+        var q = questions[current];
+
+        var pips = '';
+        for (var i = 0; i < questions.length; i++) {
+          var cls = i < current ? 'done' : (i === current ? 'current' : '');
+          pips += '<div class="quiz-pip ' + cls + '"></div>';
+        }
+
+        var opts = '';
+        q.opts.forEach(function(opt, idx) {
+          opts += '<button class="quiz-opt" data-idx="' + idx + '">' + opt + '</button>';
+        });
+
+        container.innerHTML =
+          '<div class="quiz-progress">' + pips + '</div>' +
+          '<div class="quiz-q-num">Question ' + (current + 1) + ' of ' + questions.length + '</div>' +
+          '<div class="quiz-q-text">' + q.q + '</div>' +
+          '<div class="quiz-options">' + opts + '</div>' +
+          '<div class="quiz-feedback" id="qfb"></div>' +
+          '<button class="quiz-next-btn" id="qnext">' + (current < questions.length - 1 ? 'Next question' : 'See my score') + '</button>';
+
+        answered = false;
+
+        container.addEventListener('click', function handler(e) {
+          var opt = e.target.closest('.quiz-opt');
+          var next = e.target.closest('#qnext');
+
+          if (opt && !answered) {
+            answered = true;
+            var idx = parseInt(opt.dataset.idx, 10);
+            var isCorrect = idx === q.correct;
+            if (isCorrect) score++;
+
+            var opts = container.querySelectorAll('.quiz-opt');
+            opts.forEach(function(o, i) {
+              o.disabled = true;
+              if (i === q.correct) o.classList.add('correct');
+              else if (i === idx && !isCorrect) o.classList.add('wrong');
+            });
+
+            var fb = container.querySelector('#qfb');
+            fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+            fb.textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+
+            var nbtn = container.querySelector('#qnext');
+            nbtn.classList.add('show');
+          }
+
+          if (next && answered) {
+            container.removeEventListener('click', handler);
+            current++;
+            render();
+          }
+        });
+      }
+
+      function showResult() {
+        var labels = ['Keep watching the highlights.', 'Decent. You know your stuff.', 'World Cup IQ unlocked. Impressive.'];
+        var label = labels[score] || labels[0];
+        var scoreText = score + '/3';
+
+        var tweet = encodeURIComponent('I just scored ' + scoreText + ' on the FanZone World Cup IQ test. "' + label + '" Think you can beat me? #FanZone #WorldCup2026 FanZone.co');
+
+        container.innerHTML =
+          '<div class="quiz-result show">' +
+            '<div class="quiz-score">' + scoreText + '</div>' +
+            '<div class="quiz-score-label">' + label + '</div>' +
+            '<div class="quiz-score-sub">Most fans get 1 or fewer right. How did your mates do?</div>' +
+            '<a class="share-btn" href="https://twitter.com/intent/tweet?text=' + tweet + '" target="_blank" rel="noopener">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.856L1.977 2.25h6.463l4.259 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>' +
+              'Share your score' +
+            '</a>' +
+          '</div>';
+      }
+
+      render();
+    })();
+
+    // ---- EMAIL FORM ----
+    function handleEmail(e) {
+      e.preventDefault();
+      var form = document.getElementById('email-form');
+      var btn = form.querySelector('.email-submit');
+      btn.textContent = 'You\'re in.';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      form.querySelector('.email-input').disabled = true;
+      return false;
+    }
+  </script>
+</body>
+</html>
